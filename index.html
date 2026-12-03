@@ -91,11 +91,18 @@
             "Monday",
             "Tuesday",
             "Wednesday",
-            "Thursday",
-            "Friday"
+            "Thursday"
           ],
           "opens": "09:00",
           "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
         }
       ],
       "knowsAbout": [
@@ -234,7 +241,7 @@
           "name": "Dove siete e che orari fate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In Via Umberto Biancamano 34, 00185 Roma, zona San Giovanni. Aperti dal lunedì al venerdì dalle 9:00 alle 18:00, sabato e domenica chiuso."
+            "text": "In Via Umberto Biancamano 34, 00185 Roma, zona San Giovanni. Aperti dal lunedì al giovedì dalle 9:00 alle 18:00 e il venerdì dalle 9:00 alle 17:00, sabato e domenica chiuso."
           }
         }
       ]
@@ -289,8 +296,8 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="UMAMI_WEBSITE_ID"></script>
 -->
 
-<link rel="stylesheet" href="style.css?v=2026102708">
-<script src="assistente.js?v=2026102708" defer></script>
+<link rel="stylesheet" href="style.css?v=2026120301">
+<script src="assistente.js?v=2026120301" defer></script>
 <!-- ===================================================================
      UNICO PEZZO DI JAVASCRIPT DEL SITO
      Fa due cose, tutte e due comodita': fa entrare la barra dei contatti
@@ -303,8 +310,24 @@
      =================================================================== -->
 <script>
 (function () {
-  var APRE = 9 * 60;      /* 9:00, in minuti dalla mezzanotte */
-  var CHIUDE = 18 * 60;   /* 18:00 */
+  /* ORARI, uguali alla scheda Google. Per ogni giorno della settimana
+     (0 = domenica) l'ora di apertura e di chiusura in minuti dalla
+     mezzanotte; i giorni che mancano sono chiusi. */
+  var ORARI = {
+    1: [9 * 60, 18 * 60],
+    2: [9 * 60, 18 * 60],
+    3: [9 * 60, 18 * 60],
+    4: [9 * 60, 18 * 60],
+    5: [9 * 60, 17 * 60]
+  };
+
+  /* CHIUSURE STRAORDINARIE E FESTIVI: anno-mese-giorno e nome. Per
+     aggiungere le ferie basta una riga per ogni giorno. */
+  var CHIUSURE = {
+    '2026-12-08': 'Immacolata',
+    '2026-12-25': 'Natale',
+    '2027-01-01': 'Capodanno'
+  };
 
   var radice = document.documentElement;
   radice.className += (radice.className ? ' ' : '') + 'con-js';
@@ -326,34 +349,69 @@
     try {
       new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Europe/Rome',
-        weekday: 'short',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
         hour: '2-digit',
         minute: '2-digit',
         hour12: false
       }).formatToParts(new Date()).forEach(function (x) { pezzi[x.type] = x.value; });
     } catch (e) { return; }
 
-    var numeroGiorno = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-    var giorno = numeroGiorno[pezzi.weekday];
-    if (giorno === undefined) return;
+    var anno = parseInt(pezzi.year, 10), mese = parseInt(pezzi.month, 10), gg = parseInt(pezzi.day, 10);
+    if (!anno || !mese || !gg) return;
+    var adesso = (parseInt(pezzi.hour, 10) % 24) * 60 + parseInt(pezzi.minute, 10);
 
-    var adesso = parseInt(pezzi.hour, 10) * 60 + parseInt(pezzi.minute, 10);
-    var feriale = giorno >= 1 && giorno <= 5;
-    var aperto = feriale && adesso >= APRE && adesso < CHIUDE;
+    var NOMI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+    var MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
+                'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 
-    var parola, dettaglio;
+    /* il giorno che viene tra "fra" giorni rispetto a oggi a Roma */
+    function giornoFra(fra) {
+      var d = new Date(Date.UTC(anno, mese - 1, gg + fra, 12));
+      var chiave = d.toISOString().slice(0, 10);
+      return {
+        settimana: d.getUTCDay(),
+        quando: NOMI[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MESI[d.getUTCMonth()],
+        festa: CHIUSURE[chiave] || '',
+        orario: CHIUSURE[chiave] ? null : (ORARI[d.getUTCDay()] || null)
+      };
+    }
+
+    function ora(minuti) {
+      var m = minuti % 60;
+      return Math.floor(minuti / 60) + ':' + (m < 10 ? '0' : '') + m;
+    }
+
+    var oggi = giornoFra(0);
+    var aperto = !!oggi.orario && adesso >= oggi.orario[0] && adesso < oggi.orario[1];
+
+    var parola = aperto ? 'Aperto adesso' : 'Chiuso adesso';
+    var dettaglio = '';
     if (aperto) {
-      parola = 'Aperto adesso';
-      dettaglio = 'si chiude alle 18:00';
-    } else if (feriale && adesso < APRE) {
-      parola = 'Chiuso adesso';
-      dettaglio = 'apre oggi alle 9:00';
-    } else if (giorno >= 1 && giorno <= 4) {
-      parola = 'Chiuso adesso';
-      dettaglio = 'apre domani alle 9:00';
+      dettaglio = 'si chiude alle ' + ora(oggi.orario[1]);
+    } else if (oggi.orario && adesso < oggi.orario[0]) {
+      dettaglio = 'apre oggi alle ' + ora(oggi.orario[0]);
     } else {
-      parola = 'Chiuso adesso';
-      dettaglio = 'apre lunedì alle 9:00';
+      for (var fra = 1; fra <= 30; fra++) {
+        var g = giornoFra(fra);
+        if (!g.orario) continue;
+        var quando = fra === 1 ? 'domani' : (fra < 7 ? NOMI[g.settimana] : g.quando);
+        dettaglio = 'apre ' + quando + ' alle ' + ora(g.orario[0]);
+        break;
+      }
+    }
+
+    /* un avviso nella scheda degli orari se c'e' una chiusura in arrivo */
+    var avviso = document.querySelector('.chiusura-prossima');
+    if (avviso) {
+      for (var k = 0; k <= 10; k++) {
+        var c = giornoFra(k);
+        if (!c.festa) continue;
+        avviso.textContent = (k === 0 ? 'Oggi chiuso' : 'Chiuso ' + c.quando) + ' (' + c.festa + ')';
+        avviso.removeAttribute('hidden');
+        break;
+      }
     }
 
     var grassetto = pastiglia.querySelector('b');
@@ -372,9 +430,13 @@
       corta.removeAttribute('hidden');
     }
 
-    /* nella scheda degli orari si segna qual e' la riga di oggi */
-    var riga = document.querySelector('[data-giorni="' + (feriale ? 'feriali' : 'weekend') + '"]');
-    if (riga) riga.className = 'oggi';
+    /* nella scheda degli orari si segna qual e' la riga di oggi; nei
+       festivi nessuna, parla l'avviso sotto */
+    if (!oggi.festa) {
+      var chiaveRiga = oggi.settimana === 5 ? 'venerdi' : (oggi.orario ? 'lungio' : 'weekend');
+      var riga = document.querySelector('[data-giorni="' + chiaveRiga + '"]');
+      if (riga) riga.className = 'oggi';
+    }
   }
 
   /* Galleria dell'officina: frecce, contatore e avanzamento da sola.
@@ -595,9 +657,9 @@
      data scritta in data-promo-fine. Dopo quella data, o senza
      JavaScript, non si vede. La X la chiude per tutta la visita.
      =================================================================== -->
-<div class="barra-promo" data-promo-fine="2026-12-01T00:00:00+01:00" hidden>
+<div class="barra-promo" data-promo-fine="2026-12-31T00:00:00+01:00" hidden>
   <div class="wrap">
-    <p><strong>Promo gomme</strong> fino al 30 novembre<span class="solo-largo">: SH 125/150 da 120&nbsp;€, moto da 230&nbsp;€</span></p>
+    <p><strong>Promo gomme</strong> fino al 30 dicembre<span class="solo-largo">: SH 125/150 da 120&nbsp;€, moto da 230&nbsp;€</span></p>
     <a href="#promo" data-umami-event="promo-striscia">Vedi i prezzi</a>
     <button class="barra-promo-chiudi" type="button" aria-label="Chiudi la promo">
       <svg class="icona"><use href="#i-chiudi"></use></svg>
@@ -717,9 +779,9 @@
        ================================================================= -->
   <div class="fascia-orari">
     <div class="wrap">
-      <p class="orario">
+      <p class="orario" data-esteso="dal lunedì al giovedì 9:00 - 18:00, il venerdì 9:00 - 17:00">
         <svg class="icona"><use href="#i-orologio"></use></svg>
-        Lunedì - venerdì 9:00 - 18:00
+        Lun - gio 9:00 - 18:00, venerdì 9:00 - 17:00
       </p>
       <!-- la pastiglia la riempie lo script che sta nella testa -->
       <span class="stato" hidden><b></b><span class="dettaglio"></span></span>
@@ -758,7 +820,7 @@
           <svg class="icona"><use href="#i-gomme"></use></svg>
           <h3>Sostituzione pneumatici</h3>
           <p>Montaggio ed equilibratura, per moto e per scooter. Chiama con la misura che ti serve e ti diciamo quando passare.</p>
-          <a class="link-promo" href="#promo" data-promo-fine="2026-12-01T00:00:00+01:00" hidden>Promo fino al 30 novembre<svg class="icona"><use href="#i-freccia"></use></svg></a>
+          <a class="link-promo" href="#promo" data-promo-fine="2026-12-31T00:00:00+01:00" hidden>Promo fino al 30 dicembre<svg class="icona"><use href="#i-freccia"></use></svg></a>
         </div>
 
         <div class="lavoro">
@@ -817,16 +879,16 @@
        PROMO GOMME
        Un listino, non un volantino: stessi caratteri del resto della
        pagina. Nascosta di partenza, la mostra lo script in testa solo
-       fino a data-promo-fine (1 dicembre 2026, ora di Roma). Per la
+       fino a data-promo-fine (31 dicembre 2026, ora di Roma). Per la
        prossima promo: si cambiano righe, prezzi, testo della data e
        data-promo-fine qui, nella striscia in cima e nel link della
        scheda gomme.
        ================================================================= -->
-  <section class="sezione sezione-2 promo" id="promo" data-promo-fine="2026-12-01T00:00:00+01:00" hidden>
+  <section class="sezione sezione-2 promo" id="promo" data-promo-fine="2026-12-31T00:00:00+01:00" hidden>
     <div class="wrap">
-      <p class="etichetta">Promo gomme &nbsp;&middot;&nbsp; fino al 30 novembre</p>
+      <p class="etichetta">Promo gomme &nbsp;&middot;&nbsp; fino al 30 dicembre</p>
       <h2>Gomme nuove,<br>prezzo chiaro</h2>
-      <p class="lead misura dopo-titolo">Le misure che montiamo di più, in promo fino al 30 novembre. Sono prezzi di partenza: quello esatto dipende dalla gomma che scegli, e te lo diciamo prima di cominciare.</p>
+      <p class="lead misura dopo-titolo">Le misure che montiamo di più, in promo fino al 30 dicembre. Sono prezzi di partenza: quello esatto dipende dalla gomma che scegli, e te lo diciamo prima di cominciare.</p>
 
       <div class="listini">
         <div class="listino">
@@ -898,12 +960,60 @@
           <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
         </span>
         <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
-        <span><strong>5,0</strong> su 24 recensioni Google</span>
+        <span><strong>5,0</strong> su 31 recensioni Google</span>
       </a>
     </div>
 
     <div class="recensioni">
       <div class="recensioni-nastro">
+
+      <article class="recensione">
+        <header class="recensione-testa">
+          <span class="iniziali" aria-hidden="true">DP</span>
+          <p class="chi"><strong>Davide P.</strong><span>Recensione su Google</span></p>
+          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
+        </header>
+        <div class="stelle" role="img" aria-label="5 stelle su 5">
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+        </div>
+        <blockquote>Esperienza straordinaria! Daniele è un vero professionista che mi ha seguito da subito con la mia nuova moto.</blockquote>
+      </article>
+
+      <article class="recensione">
+        <header class="recensione-testa">
+          <span class="iniziali" aria-hidden="true">VM</span>
+          <p class="chi"><strong>Vittorio M.</strong><span>Recensione su Google</span></p>
+          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
+        </header>
+        <div class="stelle" role="img" aria-label="5 stelle su 5">
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+        </div>
+        <blockquote>Daniele è proprio il massimo. Segue la mia Hypermotard da quando l’ho comprata e non la lascerei in mano a nessun altro.</blockquote>
+      </article>
+
+      <article class="recensione">
+        <header class="recensione-testa">
+          <span class="iniziali" aria-hidden="true">RD</span>
+          <p class="chi"><strong>Roberto D. S.</strong><span>Recensione su Google</span></p>
+          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
+        </header>
+        <div class="stelle" role="img" aria-label="5 stelle su 5">
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+        </div>
+        <blockquote>Si vede subito che non è il classico meccanico, ma una persona che vive le moto e le conosce profondamente. […] Competente, diretto, preciso e soprattutto con tariffe più che oneste.</blockquote>
+      </article>
 
       <article class="recensione">
         <header class="recensione-testa">
@@ -955,8 +1065,8 @@
 
       <article class="recensione">
         <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">RM</span>
-          <p class="chi"><strong>Roberto M.</strong><span>Local Guide</span></p>
+          <span class="iniziali" aria-hidden="true">AB</span>
+          <p class="chi"><strong>Alessandro B.</strong><span>Recensione su Google</span></p>
           <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
         </header>
         <div class="stelle" role="img" aria-label="5 stelle su 5">
@@ -966,7 +1076,7 @@
           <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
           <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
         </div>
-        <blockquote>Veloce e affidabile. Praticamente un bomber! Grazie boss.</blockquote>
+        <blockquote>Ho avuto un problema con il freno anteriore della mia Triumph Thruxton […] In pochi minuti ha sistemato la moto per permettermi di tornare a casa. […] Veramente soddisfatto.</blockquote>
       </article>
 
       <article class="recensione">
@@ -983,54 +1093,6 @@
           <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
         </div>
         <blockquote>Grazie a Daniele per avermi sistemato lo scooter e per essersi accorto di un rumore a cui non avevo fatto caso. Mi ha salvato in tempo il motore.</blockquote>
-      </article>
-
-      <article class="recensione">
-        <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">FG</span>
-          <p class="chi"><strong>Fabio G.</strong><span>Local Guide</span></p>
-          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
-        </header>
-        <div class="stelle" role="img" aria-label="5 stelle su 5">
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-        </div>
-        <blockquote>Daniele è cortese e preparato. Ha risolto diversi problemi che mi portavo dietro da molto tempo.</blockquote>
-      </article>
-
-      <article class="recensione">
-        <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">GB</span>
-          <p class="chi"><strong>Gabriele B.</strong><span>Local Guide</span></p>
-          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
-        </header>
-        <div class="stelle" role="img" aria-label="5 stelle su 5">
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-        </div>
-        <blockquote>Officina seria ed onesta, Daniele il titolare è un vero professionista.</blockquote>
-      </article>
-
-      <article class="recensione">
-        <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">LP</span>
-          <p class="chi"><strong>Leonardo P.</strong><span>Recensione su Google</span></p>
-          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
-        </header>
-        <div class="stelle" role="img" aria-label="5 stelle su 5">
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-        </div>
-        <blockquote>Meccanico preparato e veloce, officina pulitissima. Mi ha risolto un problema causato da un altro meccanico su una Transalp 650 a carburatori.</blockquote>
       </article>
 
         <!-- Seconda serie, uguale alla prima: serve solo perche' il
@@ -1043,6 +1105,54 @@
 
       <article class="recensione" aria-hidden="true">
         <header class="recensione-testa">
+          <span class="iniziali" aria-hidden="true">DP</span>
+          <p class="chi"><strong>Davide P.</strong><span>Recensione su Google</span></p>
+          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
+        </header>
+        <div class="stelle" role="img" aria-label="5 stelle su 5">
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+        </div>
+        <blockquote>Esperienza straordinaria! Daniele è un vero professionista che mi ha seguito da subito con la mia nuova moto.</blockquote>
+      </article>
+
+      <article class="recensione" aria-hidden="true">
+        <header class="recensione-testa">
+          <span class="iniziali" aria-hidden="true">VM</span>
+          <p class="chi"><strong>Vittorio M.</strong><span>Recensione su Google</span></p>
+          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
+        </header>
+        <div class="stelle" role="img" aria-label="5 stelle su 5">
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+        </div>
+        <blockquote>Daniele è proprio il massimo. Segue la mia Hypermotard da quando l’ho comprata e non la lascerei in mano a nessun altro.</blockquote>
+      </article>
+
+      <article class="recensione" aria-hidden="true">
+        <header class="recensione-testa">
+          <span class="iniziali" aria-hidden="true">RD</span>
+          <p class="chi"><strong>Roberto D. S.</strong><span>Recensione su Google</span></p>
+          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
+        </header>
+        <div class="stelle" role="img" aria-label="5 stelle su 5">
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
+        </div>
+        <blockquote>Si vede subito che non è il classico meccanico, ma una persona che vive le moto e le conosce profondamente. […] Competente, diretto, preciso e soprattutto con tariffe più che oneste.</blockquote>
+      </article>
+
+      <article class="recensione" aria-hidden="true">
+        <header class="recensione-testa">
           <span class="iniziali" aria-hidden="true">MP</span>
           <p class="chi"><strong>Mario P.</strong><span>Recensione su Google</span></p>
           <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
@@ -1091,8 +1201,8 @@
 
       <article class="recensione" aria-hidden="true">
         <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">RM</span>
-          <p class="chi"><strong>Roberto M.</strong><span>Local Guide</span></p>
+          <span class="iniziali" aria-hidden="true">AB</span>
+          <p class="chi"><strong>Alessandro B.</strong><span>Recensione su Google</span></p>
           <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
         </header>
         <div class="stelle" role="img" aria-label="5 stelle su 5">
@@ -1102,7 +1212,7 @@
           <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
           <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
         </div>
-        <blockquote>Veloce e affidabile. Praticamente un bomber! Grazie boss.</blockquote>
+        <blockquote>Ho avuto un problema con il freno anteriore della mia Triumph Thruxton […] In pochi minuti ha sistemato la moto per permettermi di tornare a casa. […] Veramente soddisfatto.</blockquote>
       </article>
 
       <article class="recensione" aria-hidden="true">
@@ -1119,54 +1229,6 @@
           <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
         </div>
         <blockquote>Grazie a Daniele per avermi sistemato lo scooter e per essersi accorto di un rumore a cui non avevo fatto caso. Mi ha salvato in tempo il motore.</blockquote>
-      </article>
-
-      <article class="recensione" aria-hidden="true">
-        <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">FG</span>
-          <p class="chi"><strong>Fabio G.</strong><span>Local Guide</span></p>
-          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
-        </header>
-        <div class="stelle" role="img" aria-label="5 stelle su 5">
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-        </div>
-        <blockquote>Daniele è cortese e preparato. Ha risolto diversi problemi che mi portavo dietro da molto tempo.</blockquote>
-      </article>
-
-      <article class="recensione" aria-hidden="true">
-        <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">GB</span>
-          <p class="chi"><strong>Gabriele B.</strong><span>Local Guide</span></p>
-          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
-        </header>
-        <div class="stelle" role="img" aria-label="5 stelle su 5">
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-        </div>
-        <blockquote>Officina seria ed onesta, Daniele il titolare è un vero professionista.</blockquote>
-      </article>
-
-      <article class="recensione" aria-hidden="true">
-        <header class="recensione-testa">
-          <span class="iniziali" aria-hidden="true">LP</span>
-          <p class="chi"><strong>Leonardo P.</strong><span>Recensione su Google</span></p>
-          <svg class="logo-google" viewBox="0 0 48 48" role="img" aria-label="Google"><use href="#i-google"></use></svg>
-        </header>
-        <div class="stelle" role="img" aria-label="5 stelle su 5">
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-          <svg class="icona icona-piena"><use href="#i-stella"></use></svg>
-        </div>
-        <blockquote>Meccanico preparato e veloce, officina pulitissima. Mi ha risolto un problema causato da un altro meccanico su una Transalp 650 a carburatori.</blockquote>
       </article>
 
       </div>
@@ -1365,15 +1427,21 @@
           <div class="riquadro">
             <p class="titolino"><svg class="icona"><use href="#i-orologio"></use></svg>Orari</p>
             <dl class="orari-grandi">
-              <div data-giorni="feriali">
-                <dt>Lunedì - venerdì</dt>
+              <div data-giorni="lungio">
+                <dt>Lunedì - giovedì</dt>
                 <dd>9:00 - 18:00</dd>
+              </div>
+              <div data-giorni="venerdi">
+                <dt>Venerdì</dt>
+                <dd>9:00 - 17:00</dd>
               </div>
               <div data-giorni="weekend">
                 <dt>Sabato e domenica</dt>
                 <dd class="chiuso">Chiuso</dd>
               </div>
             </dl>
+            <!-- la riempie lo script quando c'e' una chiusura nei prossimi giorni -->
+            <p class="chiusura-prossima" hidden></p>
           </div>
 
         </div>
@@ -1421,7 +1489,7 @@
         </details>
         <details class="domanda" data-parole="dove indirizz orari orario apert aprite chius chiudete sabat domenic raggiung parchegg metro trovarvi biancamano">
           <summary>Dove siete e che orari fate?</summary>
-          <p>In Via Umberto Biancamano 34, 00185 Roma, zona San Giovanni. Aperti dal lunedì al venerdì dalle 9:00 alle 18:00, sabato e domenica chiuso.</p>
+          <p>In Via Umberto Biancamano 34, 00185 Roma, zona San Giovanni. Aperti dal lunedì al giovedì dalle 9:00 alle 18:00 e il venerdì dalle 9:00 alle 17:00, sabato e domenica chiuso.</p>
         </details>
       </div>
     </div>

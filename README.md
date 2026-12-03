@@ -108,15 +108,15 @@ giorno `www` desse errore di certificato, la cura è togliere e rimettere
 il dominio nelle impostazioni Pages del repository: GitHub ne chiede uno
 nuovo che copre tutti e due i nomi.
 
-## La promo a tempo (gomme, fino al 30 novembre 2026)
+## La promo a tempo (gomme, fino al 30 dicembre 2026)
 
-Tre pezzi in `index.html`, tutti con `data-promo-fine="2026-12-01T00:00:00+01:00"`:
+Tre pezzi in `index.html`, tutti con `data-promo-fine="2026-12-31T00:00:00+01:00"`:
 la striscia sottile in cima (`.barra-promo`), il link oro nella scheda
 "Sostituzione pneumatici" (`.link-promo`) e la sezione listino `#promo`,
 subito dopo i servizi. Il CSS sta nella sezione 25 di `style.css`.
 
 Sono **nascosti di partenza** (`hidden`): lo script in testa li mostra
-solo se adesso è prima di quella data. Dal 1° dicembre spariscono da soli,
+solo se adesso è prima di quella data. Dal 31 dicembre spariscono da soli,
 senza toccare niente; senza JavaScript non si vedono mai, quindi non resta
 in giro una promo scaduta. La X della striscia la chiude per tutta la
 visita (sessionStorage).
@@ -126,7 +126,7 @@ scritto se sono per la coppia né se il montaggio è compreso. Se lui lo
 conferma, si aggiunge una riga sotto al titolo della sezione.
 
 **Per la prossima promo**: si cambiano le righe del listino, i testi con
-la data ("fino al 30 novembre", in tre punti) e `data-promo-fine` in tutti
+la data ("fino al 30 dicembre", in tre punti) e `data-promo-fine` in tutti
 e tre gli elementi. La data va scritta con il fuso di Roma: `+01:00`
 d'inverno, `+02:00` d'estate. Finita una promo, i tre pezzi si possono
 anche lasciare dove sono: restano nascosti.
@@ -218,11 +218,17 @@ Quando si cambia `style.css` o `assistente.js`, si cambia quel numero
 
 ## Come si cambiano le cose
 
-**Gli orari** stanno in quattro posti: la fascia oro sotto all'apertura,
-la scheda "Orari" nella sezione "Dove siamo", il blocco
-`openingHoursSpecification` nel JSON-LD in fondo, e le due righe `APRE`
-e `CHIUDE` in cima allo script (che sono in minuti dalla mezzanotte:
-`9 * 60` e `18 * 60`). Se cambiano, vanno cambiati in tutti e quattro.
+**Gli orari** devono restare uguali alla scheda Google. Stanno in: la
+fascia oro sotto l'apertura, la scheda "Orari" in "Dove siamo", la
+domanda frequente sugli orari (in pagina e nel JSON-LD), il blocco
+`openingHoursSpecification`, `llms.txt`, e le tabelle `ORARI` e
+`CHIUSURE` in cima allo script in testa a `index.html`.
+
+**Ferie e festivi**: si aggiunge una riga in `CHIUSURE`
+(`'2027-08-16': 'Ferie'`). Quel giorno il sito dice "Chiuso" e indica
+quando riapre; nei dieci giorni prima compare l'avviso sotto gli orari.
+Lo script non legge Google da solo: se Daniele cambia qualcosa lì, va
+riportato qui.
 
 **Le foto** stanno in `img/`. Per sostituirne una basta salvare quella
 nuova con lo stesso nome, in webp, e aggiornare i numeri `width` e
@@ -321,7 +327,7 @@ pagina. È già successo una volta con le istruzioni di Umami.
 ## Le recensioni
 
 Sono tutte vere, prese dalla scheda Google, e ultimo controllo il
-27 ottobre 2026: **24 recensioni, media 5,0**. Di queste una dozzina hanno
+3 dicembre 2026: **31 recensioni, media 5,0** (30 da cinque stelle, una da quattro). Parecchie hanno
 un testo, le altre sono solo stelle. In pagina ce ne sono 8, le più
 nuove per prima, accorciate e firmate con nome e iniziale.
 

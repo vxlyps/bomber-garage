@@ -187,8 +187,7 @@
   function apertoAdesso() {
     var s = document.querySelector('.fascia-orari .stato');
     var o = document.querySelector('.fascia-orari .orario');
-    var orario = o ? o.textContent.replace(/\s+/g, ' ').trim() : '';
-    orario = orario.charAt(0).toLowerCase() + orario.slice(1);
+    var orario = o ? (o.getAttribute('data-esteso') || o.textContent.replace(/\s+/g, ' ').trim()) : '';
     if (!s || s.hidden) return orario ? 'Gli orari sono ' + orario + '.' : null;
     var parola = s.querySelector('b').textContent;
     var resto = s.querySelector('.dettaglio').textContent;

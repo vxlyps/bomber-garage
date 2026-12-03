@@ -1122,6 +1122,19 @@ p { text-wrap: pretty; }
 
 .orari-grandi { display: grid; gap: 0.875rem; }
 
+/* l'avviso di una chiusura in arrivo, sotto gli orari */
+.orari-grandi dd { white-space: nowrap; }
+
+.chiusura-prossima {
+  margin-top: 1rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--raggio);
+  background: #9e1f17;
+  color: #fff;
+  font-size: var(--t-piccolo);
+  font-weight: 700;
+}
+
 .orari-grandi div {
   display: flex;
   align-items: baseline;
