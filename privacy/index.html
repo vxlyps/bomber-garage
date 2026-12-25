@@ -2,87 +2,117 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Privacy | Bomber Garage</title>
-<meta name="description" content="Come tratta i dati il sito di Bomber Garage: nessun cookie, solo statistiche aggregate.">
-
-<!-- ###################################################################
-     INDIRIZZO DEL SITO: unico indirizzo assoluto di questa pagina.
-     Si cambia con lo stesso sed di index.html.
-     ################################################################### -->
-<link rel="canonical" href="https://bombergarage.it/privacy/">
-
-<meta name="theme-color" content="#0c0c0d">
-<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
-<link rel="icon" type="image/webp" sizes="720x720" href="../img/logo-bomber-garage.webp">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-
-<link rel="preload" href="../fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-
-<!-- Umami, statistiche senza cookie: ADESSO E' SPENTO.
-     Per riaccenderlo: togliere le due righe di commento che racchiudono
-     il tag script qui sotto, e sostituire UMAMI_WEBSITE_ID con l'id vero
-     preso dal pannello di Umami Cloud. Da fare su tutte e tre le pagine. -->
-<!--
-<script defer src="https://cloud.umami.is/script.js" data-website-id="UMAMI_WEBSITE_ID"></script>
--->
-
-<link rel="stylesheet" href="../style.css?v=2026120301">
+<title>Privacy e cookie | Bomber Garage</title>
+<meta name="description" content="Quali dati passano dal sito di Bomber Garage, chi li riceve e come farli cancellare.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ebe4d6">
+<style>
+@font-face{font-family:Archivo;src:url(../font/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#ebe4d6;color:#100e0d;font:400 18px/1.6 Archivo,Helvetica,Arial,sans-serif}
+.colonna{max-width:calc(29.5em + 40px);margin:0 auto;padding:20px 20px 64px}
+h1,h2{font-weight:850;font-stretch:118%;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,60px);margin:36px 0 12px}
+h2{font-size:clamp(22px,5.4vw,28px);margin:52px 0 12px;scroll-margin-top:20px}
+p,ul,address{margin:0 0 16px}
+address{font-style:normal}
+ul{padding-left:1.2em}
+li{margin-bottom:8px}
+li::marker{color:#c4211b}
+b{font-weight:700}
+a{color:#c4211b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #100e0d;outline-offset:3px;border-radius:2px}
+.torna{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.data{color:#4a433d}
+.breve{border-top:3px solid #c4211b;border-bottom:1px solid #100e0d;padding:20px 0 6px;margin:28px 0 0}
+footer{border-top:1px solid #100e0d;margin-top:56px;padding-top:12px}
+</style>
 </head>
-
 <body>
+<div class="colonna">
 
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-  <symbol id="i-freccia" viewBox="0 0 24 24">
-    <path d="M4.5 12h15M13.5 6l6 6-6 6"/>
-  </symbol>
-</svg>
-
-<header class="testata">
-  <div class="wrap">
-    <a class="marchio" href="../">
-      <img src="../img/logo-bomber-garage.webp" width="720" height="720" alt="" decoding="async">
-      <span>Bomber<br>Garage</span>
-    </a>
-  </div>
-</header>
+<nav aria-label="Ritorno"><a class="torna" href="../">Torna al sito</a></nav>
 
 <main>
-  <div class="wrap pagina-semplice">
+<h1>Privacy e cookie</h1>
+<p class="data">Aggiornata il <time datetime="2026-12-26">26 dicembre 2026</time></p>
 
-    <h1>Privacy</h1>
+<div class="breve">
+<ul>
+<li>Questo sito non usa cookie e non conta le visite.</li>
+<li>Non ci sono moduli da compilare, account o pubblicità.</li>
+<li>La mappa di Google si carica solo se la apri tu.</li>
+<li>Se ci scrivi o ci chiami, usiamo i tuoi dati per risponderti e per seguire la moto.</li>
+</ul>
+</div>
 
-    <div class="prosa">
-      <p>Questo sito è di <strong>BomberGarage di Stacchiotti Daniele</strong>, via Umberto Biancamano 34, 00185 Roma. Partita IVA 18635281001.</p>
+<h2 id="chi">Chi risponde dei dati</h2>
+<p>Il titolare del trattamento, cioè chi decide come si usano i dati e ne risponde, è:</p>
+<address>
+<b>BomberGarage di Stacchiotti Daniele</b><br>
+Via Umberto Biancamano 34, 00185 Roma<br>
+P. IVA 18635281001<br>
+Telefono: <a href="tel:+393931087444">393 108 7444</a><br>
+Email: <a href="mailto:bombergarage34@gmail.com">bombergarage34@gmail.com</a>
+</address>
 
-      <p><strong>Qui non ci sono cookie.</strong> Nessuno, né nostri né di altri.</p>
+<h2 id="cookie">Cookie</h2>
+<p>Il sito non ne mette. Non salva niente sul tuo telefono o sul tuo computer e non usa contatori di visite. Per questo non trovi il solito avviso da chiudere.</p>
+<p>Caratteri, foto e video stanno sul sito stesso. L'unica cosa che può usare cookie è la mappa di Google, e parte solo se premi il pulsante.</p>
 
-      <p>Per sapere quante persone passano di qui usiamo Umami, un contatore di visite che non usa cookie, non salva niente sul tuo telefono e non ti riconosce da una volta all'altra. Vediamo solo numeri messi insieme: quante visite, da che pagina si arriva, da che paese, se da telefono o da computer. Non c'è modo di risalire a chi sei.</p>
+<h2 id="mappa">La mappa di Google</h2>
+<p>Finché non premi "Apri la mappa", a Google non arriva niente. Se lo premi, dai il consenso a caricarla (art. 6.1.a del GDPR e art. 122 del Codice privacy).</p>
+<p>Da quel momento Google riceve il tuo indirizzo IP e i dati tecnici del browser, e può leggere o salvare cookie suoi, anche per collegare la visita al tuo account se sei già entrato. Google dice di usarli per far funzionare i servizi, per la sicurezza, per le statistiche e, secondo le tue impostazioni, per la pubblicità. Qui trovi i dettagli: <a href="https://policies.google.com/privacy?hl=it" rel="noopener">privacy di Google</a> e <a href="https://policies.google.com/technologies/cookies?hl=it" rel="noopener">cookie di Google</a>.</p>
+<p>Per chi vive in Europa il servizio è di Google Ireland Limited. I dati possono arrivare anche negli Stati Uniti: Google aderisce al <a href="https://policies.google.com/privacy/frameworks?hl=it" rel="noopener">Data Privacy Framework</a>, l'accordo tra Unione europea e Stati Uniti sulla protezione dei dati, e usa le clausole contrattuali approvate dalla Commissione europea.</p>
+<p>Il sito non ricorda la tua scelta. Se ricarichi la pagina, la mappa torna spenta. I cookie che Google ha già salvato li cancelli dalle impostazioni del browser. Se non vuoi aprirla, l'indirizzo è scritto lì accanto.</p>
 
-      <p>Sul sito non ci sono moduli da compilare: non ti chiediamo il nome, la mail, né altro.</p>
+<h2 id="hosting">I registri tecnici del sito</h2>
+<p>Il sito è ospitato su GitHub Pages, un servizio di GitHub, che fa parte del gruppo Microsoft. Quando apri una pagina, GitHub registra il tuo indirizzo IP per motivi di sicurezza. Serve a far funzionare il sito e a difenderlo dagli abusi: è un interesse legittimo (art. 6.1.f del GDPR).</p>
+<p>Noi quei registri non li vediamo. GitHub non indica un numero preciso di giorni: dice che la durata dipende dallo scopo e dagli obblighi di legge.</p>
+<p>I dati possono essere trattati negli Stati Uniti e in altri paesi. GitHub aderisce al Data Privacy Framework e usa le clausole contrattuali della Commissione europea. I dettagli sono nella <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacy di GitHub</a> (in inglese).</p>
 
-      <p>Se ci chiami o ci scrivi su WhatsApp, quello che ci dici serve solo a risponderti e resta tra noi.</p>
+<h2 id="contatti">Se ci chiami o ci scrivi</h2>
+<p>Riceviamo quello che ci mandi: numero o email, nome, messaggio, foto della moto. Lo usiamo per risponderti, farti un preventivo e seguire il lavoro (art. 6.1.b del GDPR). Niente pubblicità, e non lo vendiamo a nessuno.</p>
+<p>Sei libero di non darci niente. Senza un recapito, però, non possiamo risponderti.</p>
+<p>Teniamo i messaggi finché servono per la tua richiesta o per il lavoro sulla moto. Fatture e documenti restano per il tempo previsto dalla legge (art. 6.1.c del GDPR).</p>
+<p>I messaggi passano da WhatsApp e le email da Gmail, che è di Google. Anche questi dati possono finire fuori dall'Europa, Stati Uniti compresi, con le garanzie spiegate da loro: <a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=it" rel="noopener">privacy di WhatsApp</a> e <a href="https://policies.google.com/privacy?hl=it" rel="noopener">privacy di Google</a>.</p>
 
-      <p>I pulsanti verso Google Maps, Instagram e Facebook portano fuori da questo sito. Da lì in poi valgono le regole loro, non le nostre.</p>
+<h2 id="link">I link che portano fuori</h2>
+<p>I pulsanti per WhatsApp, Instagram, Google Maps e le recensioni su Google sono semplici link. Finché non li tocchi, a quei servizi non arriva niente da qui. Quando li apri sei sulle loro pagine e valgono le loro regole.</p>
 
-      <p>Per qualsiasi cosa, anche su questa pagina: <a href="tel:+393931087444" data-umami-event="chiama-privacy">393 108 7444</a>.</p>
-    </div>
+<h2 id="recensioni">Le recensioni</h2>
+<p>Le recensioni che leggi qui sono state scritte dai clienti su Google, dove chiunque può vederle. Ne riportiamo alcune con nome, testo, stelle, data, numero di recensioni scritte e, in alcuni casi, l'immagine del profilo.</p>
+<p>Lo facciamo per far sapere a chi non ci conosce come lavoriamo: è un nostro interesse legittimo (art. 6.1.f del GDPR).</p>
+<p><b>Una recensione è tua e non la vuoi qui?</b> Scrivici o chiamaci e la togliamo, senza chiederti il motivo. Puoi anche farci togliere solo il nome o la foto. La recensione su Google resta tua: quella la modifichi o la cancelli tu da lì.</p>
+<p>Restano sul sito finché le usiamo per presentare l'officina, o finché non ci chiedi di toglierle.</p>
 
-    <div class="bottoni">
-      <a class="btn btn-oro" href="../">
-        <svg class="icona"><use href="#i-freccia"></use></svg>Torna al sito
-      </a>
-    </div>
+<h2 id="foto">Foto e video</h2>
+<p>Se ti riconosci in una foto o in un video del sito e non vuoi esserci, dicci quale e lo togliamo.</p>
 
-  </div>
+<h2 id="diritti">I tuoi diritti</h2>
+<p>Puoi chiederci in qualsiasi momento di:</p>
+<ul>
+<li>sapere quali tuoi dati abbiamo e averne una copia;</li>
+<li>correggerli o cancellarli;</li>
+<li>limitarne l'uso, o riceverli in un formato che puoi portare altrove;</li>
+<li>smettere di usarli, quando li usiamo per un nostro interesse legittimo;</li>
+<li>ritirare un consenso che ci hai dato. Quello che è stato fatto prima resta valido.</li>
+</ul>
+<p>Basta una <a href="tel:+393931087444">telefonata</a>, un <a href="https://wa.me/393931087444" rel="noopener">messaggio WhatsApp</a> o un'<a href="mailto:bombergarage34@gmail.com">email</a>. È gratis e rispondiamo entro un mese.</p>
+<p>Se pensi che i tuoi dati siano stati usati male, puoi fare reclamo al <a href="https://www.garanteprivacy.it/" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+<p>Il sito non fa profilazione e non prende decisioni automatiche su di te.</p>
+
+<h2 id="modifiche">Se cambia qualcosa</h2>
+<p>Se il sito comincia a usare i dati in modo diverso, aggiorniamo prima questa pagina e la data in alto.</p>
 </main>
 
-<footer class="piede">
-  <div class="wrap">
-    <p>BomberGarage di Stacchiotti Daniele &nbsp;&middot;&nbsp; Via Umberto Biancamano 34, 00185 Roma</p>
-  </div>
-</footer>
+<footer><a class="torna" href="../">Torna al sito</a></footer>
 
+</div>
 </body>
 </html>
