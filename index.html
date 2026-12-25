@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1asQ2I4UprvvyO5wAJmF5vxxRC7BQvHeg1VJcItKzjQ=' 'sha256-7bwOrcloV/xUMSlx4K+eOKe+HE4kD+t04bQkxvx8XNo=' 'sha256-EweKzUkXV5WYSmzVK4DnwZrDtt5LoXpMi1oaTY7Vato='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1asQ2I4UprvvyO5wAJmF5vxxRC7BQvHeg1VJcItKzjQ=' 'sha256-7bwOrcloV/xUMSlx4K+eOKe+HE4kD+t04bQkxvx8XNo=' 'sha256-MMSU+5w09rl1BmR2zsNyEKQqgiSNeDWcGYA+tR2bSnM='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -643,18 +643,19 @@ h1{font-size:clamp(34px,5vw,80px);line-height:1;max-width:24ch;margin:0 0 clamp(
 @media(max-width:400px){.testa .ora span{font-size:12px}}
 @media(min-width:1081px) and (max-width:1230px){.testa .ora span{display:none}}
 @media(min-width:351px) and (max-width:365px){:root{--fine:76px}}
-/* prima cosa che si vede: l'ingresso dell'officina, da solo; il logo aspetta che si entri */
-.strada0{display:none}
-.strada0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.fuori .strada0,.dentro .strada0{display:block;position:absolute;inset:0;z-index:1;background:#100e0d}
-.strada0::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgb(10 8 7/.78),rgb(10 8 7/.35) 11%,transparent 22%),linear-gradient(to top,rgb(10 8 7/.7),transparent 34%)}
-.fuori .strada0 img{animation:avanti 2s ease-out both}
-.dentro .strada0{animation:entra .55s ease-in both;transform-origin:50% 72%}
-.dentro .strada0 img{transform:scale(1.03)}
-@keyframes avanti{from{transform:none}to{transform:scale(1.03)}}
-@keyframes entra{to{opacity:0;transform:scale(1.22)}}
+/* apertura: l'ingresso dell'officina. Su computer si parte dall'insegna e si scende sulla porta, li' si disegna il logo; poi parte il video */
+.scena0 .foto0{transform:none;object-position:50% 0}
+.ingresso .scena0 .foto0,.ingresso .scena0 video{animation:none}
+.scena0 video{opacity:0;transition:opacity .7s}
+.scena0 video.parte{opacity:1}
+.apertura::after{transition:opacity 1s}
+.fuori .apertura::after{opacity:.5}
 .fuori .marchio{visibility:hidden}
 .ingresso .pillola{animation:none}
+@media(min-width:821px){
+ .scena0 .foto0{height:auto;min-height:100%;transform:translateY(calc(-1*max(0px,min(44vw,120.3vw - 100svh))));transition:transform 1.5s cubic-bezier(.45,0,.2,1)}
+ .fuori .scena0 .foto0{transform:none}
+}
 /* stemma e scritta staccati in testata, sul telefono */
 @media(min-width:385px) and (max-width:820px){:root{--scudo:56px}}
 @media(min-width:351px) and (max-width:384px){:root{--scudo:50px}}
@@ -680,12 +681,9 @@ h1{font-size:clamp(34px,5vw,80px);line-height:1;max-width:24ch;margin:0 0 clamp(
 
 <main id="su">
 <section class="apertura">
-  <picture class="strada0"><source media="(max-width:820px)" srcset="hero/fuori_tel.webp"><img id="strada0" src="hero/fuori.webp" alt="" fetchpriority="high"></picture>
   <div class="scena0">
-    <picture><source media="(max-width:820px)" srcset="hero/hero_poster_mobile.jpg"><img class="foto0" src="hero/hero_poster.jpg" alt="Daniele Stacchiotti in officina tra due moto con i fari accesi" width="1600" height="900"></picture>
+    <picture><source media="(max-width:820px)" srcset="hero/fuori_tel.webp"><img class="foto0" src="hero/fuori.webp" alt="L'ingresso di Bomber Garage con l'insegna" width="1600" height="1926" fetchpriority="high"></picture>
     <video id="apre" muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <picture><source media="(max-width:820px)" srcset="hero/fari_sx_tel.jpg"><img class="faro sx" src="hero/fari_sx.jpg" alt=""></picture>
-    <picture><source media="(max-width:820px)" srcset="hero/fari_dx_tel.jpg"><img class="faro dx" src="hero/fari_dx.jpg" alt=""></picture>
   </div>
   <div class="dentro">
     <div class="spazio" id="spazio"></div>
@@ -796,9 +794,9 @@ const $=s=>document.querySelector(s),calmo=matchMedia('(prefers-reduced-motion:r
 
 // apertura: il video si carica subito e parte quando la foto e' tutta accesa
 const apre=$('#apre'),tel=matchMedia('(max-width:820px)').matches,entra=document.documentElement.classList.contains('fuori');
-if(!calmo){apre.src=tel?'hero/hero_web_mobile.mp4':'hero/hero_computer_hd.mp4';entra||apre.play().catch(()=>{})}
-// l'ingresso dell'officina da solo per poco piu' di un secondo, poi si entra: fari, video, logo
-if(entra){const r=document.documentElement.classList;Promise.race([$('#strada0').decode().catch(()=>{}),new Promise(f=>setTimeout(f,2500))]).then(()=>setTimeout(()=>{r.add('ingresso','dentro');r.remove('fuori');setTimeout(()=>apre.play().catch(()=>{}),700);setTimeout(()=>r.remove('dentro'),900);setTimeout(()=>r.remove('ingresso'),3200)},1300))}
+if(!calmo){apre.src=tel?'hero/hero_web_mobile.mp4':'hero/hero_computer_hd.mp4';apre.onloadedmetadata=()=>{apre.currentTime=1.84};apre.onplaying=()=>apre.classList.add('parte')}
+// insegna ferma un secondo, poi il logo si disegna sull'ingresso, poi il video
+if(entra){const r=document.documentElement.classList;Promise.race([$('.foto0').decode().catch(()=>{}),new Promise(f=>setTimeout(f,2500))]).then(()=>setTimeout(()=>{r.add('ingresso');r.remove('fuori');setTimeout(()=>{r.remove('ingresso');apre.play().catch(()=>{})},3300)},1000))}
 
 // aperto o chiuso, ora di Roma
 (()=>{const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',weekday:'short',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
@@ -815,7 +813,7 @@ const oc=new IntersectionObserver(v=>v.forEach(x=>{if(x.isIntersecting){oc.unobs
 document.querySelectorAll('.lavoro').forEach(l=>{const i=l.querySelector('.ico');oc.observe(i);l.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&via(i))})}
 
 // il video si ferma quando non si vede
-new IntersectionObserver(([x])=>{if(!apre.src||calmo||performance.now()<4000)return;x.isIntersecting?apre.play().catch(()=>{}):apre.pause()}).observe(apre);
+new IntersectionObserver(([x])=>{if(!apre.src||calmo||!apre.classList.contains('parte'))return;x.isIntersecting?apre.play().catch(()=>{}):apre.pause()}).observe(apre);
 // la pillola sparisce quando ci sono gia' i pulsanti grandi del finale
 new IntersectionObserver(([x])=>$('.pillola').classList.toggle('via',x.isIntersecting),{threshold:.35}).observe($('.ultimo'));
 // foto di Daniele: frecce
