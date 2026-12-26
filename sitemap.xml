@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bombergarage.it/</loc>
     <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://bombergarage.it/hero/fuori_tel.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/facciata_940.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/triumph_1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/vespa_1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/cacciavite_1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/tachimetro_1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/concentrato_1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/ritratto_1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/mani.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/scritta.webp</image:loc></image:image>
+    <image:image><image:loc>https://bombergarage.it/foto/gomma_1600.webp</image:loc></image:image>
   </url>
 </urlset>
