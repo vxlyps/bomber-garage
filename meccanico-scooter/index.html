@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3fqc9F+TVmlgUwCM824fGk+lXl0yntMbTMeyLUjR3CE=' 'sha256-e7MPC8pIHz0Q1WcOTG2vC4yneWyvU2xjmwInT0Gb/Og=' 'sha256-gLTkvjDrmJdb+o7D3RBidiEGE+vTEU+6/cSKnyrbrmg=' 'sha256-jagk56CjGKxjzmM15WVKpZl1o872F8F+cC2u30Cmirg=' 'sha256-BZlZ7XtD1dI+5SWhP6IKYJL/ZhZM2NGvj4xTm1WRPpA='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3fqc9F+TVmlgUwCM824fGk+lXl0yntMbTMeyLUjR3CE=' 'sha256-e7MPC8pIHz0Q1WcOTG2vC4yneWyvU2xjmwInT0Gb/Og=' 'sha256-gLTkvjDrmJdb+o7D3RBidiEGE+vTEU+6/cSKnyrbrmg=' 'sha256-Gy8LfN6nptjdBcPBSCFw6Gdo7BhVCKcN/Ki5hUMag1Y=' 'sha256-BZlZ7XtD1dI+5SWhP6IKYJL/ZhZM2NGvj4xTm1WRPpA='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -681,9 +681,6 @@ h1{font-size:clamp(34px,5vw,80px);line-height:1;max-width:24ch;margin:0 0 clamp(
 .cala:hover>a svg,.cala:focus-within>a svg{transform:rotate(180deg)}
 .testa nav .tendina a{font-size:17px;padding:10px 0;justify-self:start}
 .testa nav .tendina a:last-child{color:var(--fumo);font-size:15px}
-.menu{overflow-y:auto}
-.menu nav.altre{grid-template-columns:1fr 1fr;gap:0 20px;margin:18px 0 28px}
-.menu nav.altre a{font-size:17px;font-weight:650;font-stretch:100%;letter-spacing:0;padding:13px 0;border:0}
 .lavoro.ha-pagina{position:relative}
 .lavoro h3 a{color:inherit;text-decoration:none}
 .lavoro h3 a::after{content:"";position:absolute;inset:0}
@@ -714,6 +711,21 @@ h1{font-size:clamp(34px,5vw,80px);line-height:1;max-width:24ch;margin:0 0 clamp(
 @media(max-width:1099px){.riga{grid-template-columns:48px minmax(0,1fr) auto;gap:3px 16px;padding:16px 0}.riga .ico{width:48px;grid-row:1/3}.riga h3{align-self:end;font-size:20px}.riga p{grid-column:2;align-self:start;font-size:16px}.riga .scrivi{grid-column:3;grid-row:1/3}}
 @media(max-width:699px){.riga .scrivi{width:48px;min-height:48px;height:48px;padding:0;border-radius:50%}.riga .scrivi b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}.riga .scrivi svg{width:23px;height:23px}}
 .riga .scrivi b{white-space:nowrap}
+/* menu da telefono: lavori, officina, chiama e scrivi sempre in vista */
+.menu{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--lato);outline:0}
+.menu .cima{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;flex:none;min-height:66px;margin:0 calc(var(--lato)*-1);padding:0 var(--lato);background:var(--nero)}
+.menu .cima img{display:block;width:44px;height:auto;margin:0}.menu .cima button{position:relative;top:auto;right:auto}
+.menu nav b{font-size:15px;font-weight:650;color:var(--fumo);padding:0 0 6px}
+.menu nav.pagine{margin-top:6px}
+.menu nav.pagine a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:6px 0;font-size:clamp(20px,6.1vw,27px);letter-spacing:-.02em}
+.menu nav.pagine svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--fumo);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.menu nav a[aria-current=page]{color:#ff6a5e}
+.menu nav.altre{grid-template-columns:1fr 1fr;gap:0 20px;margin:24px 0 18px}.menu nav.altre b{grid-column:1/-1;padding:0}
+.menu nav.altre a{display:flex;align-items:center;min-height:46px;padding:0;font-size:18px;font-weight:650;font-stretch:100%;letter-spacing:0;border:0}
+.menu .subito{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none;margin:auto calc(var(--lato)*-1) 0;padding:12px var(--lato) calc(16px + env(safe-area-inset-bottom));background:var(--nero)}
+.menu .subito a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;border-radius:999px;font-size:17px;font-weight:750;color:#fff;text-decoration:none;background:var(--rosso)}.menu .subito .wapp{background:#1d7a41}
+.menu .subito svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:359px){.menu nav.pagine a{font-size:18.5px}.menu .subito a{font-size:16px}}
 /* ===== apertura delle pagine ===== */
 .apertura.tema{min-height:calc(100svh - 38px)}
 .tema .spazio{position:absolute;left:0;right:0}
@@ -951,7 +963,7 @@ h1{font-size:clamp(34px,5vw,80px);line-height:1;max-width:24ch;margin:0 0 clamp(
 <header class="testa">
   <a class="scudo" href="../" tabindex="-1" aria-hidden="true"><img src="../tondo-mini.webp" alt="" width="156" height="170"></a>
   <a class="ora" id="stato" href="#passa" hidden><b></b><span></span></a>
-  <nav aria-label="Principale"><div class="cala"><a href="#lavori">Lavori<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a><div class="tendina"><a href="../gomme-moto/">Gomme</a><a href="../tagliando-moto/">Tagliandi e riparazioni</a><a href="../meccanico-scooter/" aria-current="page">Scooter</a><a href="../revisione-moto/">Revisione</a><a href="../secondo-parere/">Il secondo parere</a><a href="#lavori">Tutti i lavori</a></div></div><a href="#passa">Dove siamo</a><a href="#daniele">Daniele</a><a href="#voci">Recensioni</a></nav>
+  <nav aria-label="Principale"><div class="cala"><a href="#lavori">Lavori<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></a><div class="tendina"><a href="../tagliando-moto/">Tagliandi e riparazioni</a><a href="../gomme-moto/">Gomme</a><a href="../revisione-moto/">Revisione</a><a href="../meccanico-scooter/" aria-current="page">Scooter</a><a href="../secondo-parere/">Il secondo parere</a><a href="#lavori">Tutti i lavori</a></div></div><a href="#passa">Dove siamo</a><a href="#daniele">Daniele</a><a href="#voci">Recensioni</a></nav>
   <a class="tasto" href="tel:+393931087444"><svg aria-hidden="true"><use href="#tel"/></svg><span>393 108 7444</span></a>
   <button class="apri" id="apri" aria-label="Apri il menu"><i></i><i></i></button>
 </header>
@@ -1060,7 +1072,7 @@ misura();new ResizeObserver(misura).observe(a);addEventListener('scroll',()=>{fe
 <p class="legale"><span>BomberGarage di Stacchiotti Daniele</span><span>P. IVA 18635281001</span><a href="../privacy/">Privacy e cookie</a></p>
 </footer>
 
-<dialog class="menu" id="menu" aria-label="Menu"><button aria-label="Chiudi il menu"><i></i><i></i></button><nav><a href="../gomme-moto/">Gomme</a><a href="../tagliando-moto/">Tagliandi e riparazioni</a><a href="../meccanico-scooter/" aria-current="page">Scooter</a><a href="../revisione-moto/">Revisione</a><a href="../secondo-parere/">Il secondo parere</a></nav><nav class="altre" aria-label="Sezioni"><a href="#lavori">Tutti i lavori</a><a href="#come">Come funziona</a><a href="#passa">Dove siamo</a><a href="#daniele">Daniele</a><a href="#reel">Reel</a><a href="#voci">Recensioni</a></nav><img src="../tondo.webp" alt="" width="520" height="565" loading="lazy"></dialog>
+<dialog class="menu" id="menu" aria-label="Menu" tabindex="-1"><div class="cima"><a href="../" aria-label="Bomber Garage, torna all'inizio"><img src="../tondo-mini.webp" alt="" width="156" height="170"></a><button aria-label="Chiudi il menu"><i></i><i></i></button></div><nav class="pagine" aria-label="Lavori"><b>Lavori</b><a href="../tagliando-moto/">Tagliandi e riparazioni<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="../gomme-moto/">Gomme<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="../revisione-moto/">Revisione<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="../meccanico-scooter/" aria-current="page">Scooter<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a href="../secondo-parere/">Il secondo parere<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav><nav class="altre" aria-label="Officina"><b>Officina</b><a href="#lavori">Tutti i lavori</a><a href="#passa">Dove siamo</a><a href="#daniele">Daniele</a><a href="#voci">Recensioni</a></nav><div class="subito"><a class="chiama" href="tel:+393931087444"><svg aria-hidden="true"><use href="#tel"/></svg>Chiama</a><a class="wapp" href="https://wa.me/393931087444?text=Ciao%20Daniele%2C%20ho%20uno%20scooter%20da%20sistemare.%0AModello%3A%20%0ACosa%20fa%3A%20%0AQuando%20posso%20portartelo%3F"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></div></dialog>
 
 <dialog id="sala" aria-label="Reel di Bomber Garage"><div class="comandi"><button id="audio">Togli audio</button><button id="chiudi">Chiudi</button></div><div class="pila" id="pila"></div></dialog>
 
@@ -1116,7 +1128,7 @@ q.addEventListener('scroll',stato,{passive:true});new ResizeObserver(stato).obse
 // mappa: Google si carica solo se la si chiede
 $('#apri-mappa').onclick=()=>{const f=document.createElement('iframe');f.title='Bomber Garage su Google Maps';f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970!2d12.51038!3d41.8874905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132f617516b88e19%3A0x49d54550e093f097!2sBomberGarage!5e0!3m2!1sit!2sit';f.allowFullscreen=true;$('#mappa').replaceChildren(f);f.focus()};
 
-const menu=$('#menu');$('#apri').onclick=()=>menu.showModal();menu.onclick=e=>{if(e.target.closest('a,button'))menu.close()};
+const menu=$('#menu');$('#apri').onclick=()=>{menu.showModal();menu.scrollTop=0;menu.focus({preventScroll:true})};menu.onclick=e=>{if(e.target.closest('a,button'))menu.close()};
 
 // promo: striscia e sezione spariscono da sole a mezzanotte del 31 dicembre, ora di Roma
 document.querySelectorAll('[data-fino]').forEach(e=>Date.now()>=Date.parse(e.dataset.fino)&&e.remove());
