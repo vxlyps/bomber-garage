@@ -23,7 +23,7 @@
 - ECU e centraline
 - Personalizzazioni: scarico, manubrio, pedane, luci, sella
 - Incidenti e CID: constatazione amichevole, preventivo per l'assicurazione, riparazione
-- Soccorso e trasporto: se la moto è ferma, l'officina va a prenderla
+- Soccorso e trasporto: se la moto è ferma, l'officina va a prenderla (a pagamento)
 - Moto usate: controllo prima di comprare o vendere
 
 ## Pagine
@@ -45,6 +45,6 @@
 - Quanto costa il preventivo? Niente, è gratuito. Prima guardiamo la moto, poi ti diciamo cosa serve e quanto costa.
 - Lavorate anche sugli scooter? Sì, su qualunque marca, dallo scooter alla maxi enduro.
 - Fate le revisioni? Sì, le facciamo noi, per moto e scooter.
-- La moto non parte. Venite a prenderla? Sì. Chiama, dicci dove sta e veniamo a prenderla.
+- La moto non parte. Venite a prenderla? Sì, il ritiro è a pagamento. Chiama e dicci dove sta: ti diciamo quanto costa e veniamo a prenderla.
 - Ho fatto un incidente. Mi aiutate con il CID? Sì, ti seguiamo noi: constatazione amichevole, preventivo per l'assicurazione e riparazione.
 - Guardate una moto usata prima che la compri? Sì. Portacela o manda l'annuncio, e ti diciamo com'è messa.
