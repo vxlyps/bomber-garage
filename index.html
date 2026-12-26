@@ -699,6 +699,10 @@ h1{font-size:clamp(34px,5vw,80px);line-height:1;max-width:24ch;margin:0 0 clamp(
 @media(max-width:820px){.tavola .striscia{min-height:0}}
 @media(prefers-reduced-motion:reduce){.vivo .ic-risposta{animation:none}}
 @media(min-width:821px) and (max-width:1240px){.fondo .colonne{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}}
+.promo .due{display:flex;flex-wrap:wrap;gap:12px}
+.promo .alla-pagina{background:rgb(16 14 13/.35);border-color:var(--carta);color:var(--carta)}
+.promo .alla-pagina:hover{color:var(--nero)}
+.promo .alla-pagina:hover svg{transform:translateX(5px)}
 </style>
 </head>
 <body>
@@ -769,7 +773,7 @@ misura();new ResizeObserver(misura).observe(a);addEventListener('scroll',()=>{fe
 <section class="promo" id="promo"><picture><source media="(max-width:820px)" srcset="foto/gomma_900.webp"><img src="foto/gomma_1600.webp" alt="Le mani di Daniele su una ruota a raggi" width="1600" height="900" loading="lazy"></picture>
 <div class="testo"><h2>Promo gomme</h2><p class="scade">Fino al 31 gennaio.</p>
 <dl class="prezzi"><div><dt>Scooter</dt><dd><small>a partire da</small>120 €</dd></div><div><dt>Moto</dt><dd><small>a partire da</small>230 €</dd></div></dl>
-<p class="chiedi"><span>Dicci che modello hai,</span> <span>ti diciamo quanto costa.</span></p><a class="tasto" href="https://wa.me/393931087444?text=Ciao%20Daniele%2C%20ti%20scrivo%20per%20la%20promo%20gomme.%0AMoto%20o%20scooter%3A%20%0AMisura%20%28o%20ti%20mando%20la%20foto%20del%20fianco%29%3A%20%0AQuanto%20viene%2C%20montaggio%20compreso%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Scrivi il modello</span></a></div></section>
+<p class="chiedi"><span>Dicci che modello hai,</span> <span>ti diciamo quanto costa.</span></p><div class="due"><a class="tasto" href="https://wa.me/393931087444?text=Ciao%20Daniele%2C%20ti%20scrivo%20per%20la%20promo%20gomme.%0AMoto%20o%20scooter%3A%20%0AMisura%20%28o%20ti%20mando%20la%20foto%20del%20fianco%29%3A%20%0AQuanto%20viene%2C%20montaggio%20compreso%3F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Scrivi il modello</span></a><a class="tasto vuoto alla-pagina" href="gomme-moto/"><span>Leggi la tua gomma</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></section>
 
 <section class="come" id="come"><h2>Passa in officina e&nbsp;la&nbsp;guardiamo</h2>
 <ol class="strada"><li><b>1</b><h3>Portala da noi</h3><p>Anche senza appuntamento. Se non riesci, mandaci una foto su WhatsApp.</p></li><li><b>2</b><h3>Ti diciamo cos'ha</h3><p>E quanto costa sistemarla. Il preventivo è gratuito.</p></li><li><b>3</b><h3>Decidi tu</h3><p>Se ti va bene, la sistemiamo.</p></li></ol>
