@@ -15,4 +15,20 @@
     <image:image><image:loc>https://bombergarage.it/foto/scritta.webp</image:loc></image:image>
     <image:image><image:loc>https://bombergarage.it/foto/gomma_1600.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://bombergarage.it/gomme-moto/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://bombergarage.it/tagliando-moto/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://bombergarage.it/meccanico-scooter/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://bombergarage.it/revisione-moto/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>
